@@ -1,70 +1,128 @@
-# Getting Started with Create React App
+# Customer Rewards Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based web application that calculates and displays customer reward points based on transaction history over the last three months.
 
-## Available Scripts
+This project demonstrates React Hooks, Material UI (MUI), React Router, pagination, reusable components, and clean architecture practices.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 📌 Business Requirement
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+A retailer offers a rewards program:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 2 points for every dollar spent over $100 in a transaction
+- 1 point for every dollar spent between $50 and $100
+- 0 points for transactions below $50
 
-### `npm test`
+### Example:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+For a $120 transaction:
 
-### `npm run build`
+- 2 × $20 (above $100) = 40 points  
+- 1 × $50 (between $50–$100) = 50 points  
+- Total = 90 reward points
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🚀 Features
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- React Functional Components
+- React Hooks (useState, useEffect)
+- React Router for navigation
+- Material UI (MUI) components
+- Table pagination with rows-per-page selection
+- Reusable Loader component
+- Centralized constants for dynamic titles
+- Clean folder structure
+- Console logs and debugger support
+- 50 mock transaction records
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🏗️ Project Structure
+src/ │ ├── components/ │  
+     ├── Dashboard.js │   ├── CustomerSummary.js │   ├── MonthlyBreakdown.js │   ├── NavigationBar.js │   ├── Loader.js │ ├── constants/ │   └── appConstants.js │ ├── data/ │   └── mockTransactions.js │ ├── services/ │   └── rewardsService.js │ ├── utils/ │   ├── rewardCalculator.js │   ├── rewardHelper.js │   ├── paginationHelper.js │ ├── App.js ├── index.js └── index.css
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🧠 Architecture Explanation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 1️⃣ Business Logic Separation
+- rewardCalculator.js → Contains reward calculation logic
+- rewardHelper.js → Groups transactions per customer and per month
+- paginationHelper.js → Handles generic pagination
 
-## Learn More
+### 2️⃣ UI Layer
+- Built using Material UI components
+- Tables with pagination
+- Dynamic labels using constants file
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 3️⃣ Loader Handling
+- Reusable Loader component
+- Used on all pages
+- Simulated API delay using setTimeout
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## 📊 Pages
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Dashboard
+- Displays total amount and total reward points per customer
+- Pagination enabled
 
-### Analyzing the Bundle Size
+### Customer Summary
+- Displays transaction-level reward calculation
+- Pagination enabled
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Monthly Breakdown
+- Displays reward points grouped by month
+- Pagination enabled
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🛠️ Tech Stack
 
-### Advanced Configuration
+- React (JavaScript)
+- React Router DOM
+- Material UI (MUI)
+- Node.js
+- npm
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## ⚙️ Installation & Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Clone Repository
+git clone https://github.com/SaipavaniThupakula27/customer-rewards-dashboard.git� cd customer-rewards-dashboard
 
-### `npm run build` fails to minify
+### Install Dependencies
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Run Application
+npm start
+
+Application runs at:
+
+http://localhost:3000
+
+---
+
+## 🔍 Debug Support
+
+- Console logs added for:
+  - Reward calculation
+  - Data preparation
+  - Pagination
+- Debugger statements included for development tracing
+
+---
+
+## 👩‍💻 Author
+
+Saipavani Thupakula
+
+---
+
+## 📜 License
+
+This project is for demonstration and learning purposes.
