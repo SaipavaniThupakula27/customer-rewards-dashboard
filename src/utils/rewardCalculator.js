@@ -5,7 +5,6 @@
 
 export const calculateRewardPoints = (amount) => {
   console.log("Calculating reward for amount:", amount);
-  debugger;
 
   if (amount <= 50) return 0;
 

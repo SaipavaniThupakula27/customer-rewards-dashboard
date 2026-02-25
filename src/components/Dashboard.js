@@ -1,84 +1,131 @@
-import React, { useEffect, useState } from "react";
+import React, { useMemo } from "react";
+import { Grid, Card, CardContent, Typography, Box } from "@mui/material";
+
 import {
-  Box,
-  Paper,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
-  TablePagination,
-  Typography,
-} from "@mui/material";
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+} from "recharts";
 
-import Loader from "./Loader";
+// ✅ Correct icon imports (default exports)
+import BarChartIcon from "@mui/icons-material/BarChart";
+import AssessmentIcon from "@mui/icons-material/Assessment";
+
+import StatCard from "../components/StatCard";
 import { mockTransactions } from "../data/mockTransactions";
-import { prepareRewardsData } from "../utils/rewardHelper";
-
-/* Dashboard Page */
+import { calculateRewardPoints } from "../utils/rewardCalculator";
 
 const Dashboard = () => {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
+  const analytics = useMemo(() => {
+    let totalTransactions = mockTransactions.length;
+    let totalAmount = 0;
+    let totalRewardPoints = 0;
 
-  useEffect(() => {
-    console.log("Dashboard mounted");
-    debugger;
+    const monthlyMap = {};
 
-    setTimeout(() => {
-      const prepared = prepareRewardsData(mockTransactions);
-      setData(prepared);
-      setLoading(false);
-    }, 1000);
+    mockTransactions.forEach((transaction) => {
+      totalAmount += transaction.amount;
+
+      const points = calculateRewardPoints(transaction.amount);
+      totalRewardPoints += points;
+
+      const month = new Date(transaction.date).toLocaleString("default", {
+        month: "short",
+      });
+
+      if (!monthlyMap[month]) {
+        monthlyMap[month] = 0;
+      }
+
+      monthlyMap[month] += points;
+    });
+
+    const chartData = Object.keys(monthlyMap).map((month) => ({
+      month,
+      points: monthlyMap[month],
+    }));
+
+    return {
+      totalTransactions,
+      totalAmount,
+      totalRewardPoints,
+      chartData,
+    };
   }, []);
 
-  if (loading) return <Loader />;
-
   return (
-    <Box p={3}>
-      <Paper elevation={3}>
-        <Typography variant="h6" p={2}>
-          Dashboard
-        </Typography>
+    <Grid container spacing={3}>
 
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Customer Name</TableCell>
-              <TableCell>Total Amount ($)</TableCell>
-              <TableCell>Total Reward Points</TableCell>
-            </TableRow>
-          </TableHead>
-
-          <TableBody>
-            {data
-              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-              .map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell>{row.name}</TableCell>
-                  <TableCell>{row.totalAmount}</TableCell>
-                  <TableCell>{row.totalRewardPoints}</TableCell>
-                </TableRow>
-              ))}
-          </TableBody>
-        </Table>
-
-        <TablePagination
-          component="div"
-          count={data.length}
-          page={page}
-          rowsPerPage={rowsPerPage}
-          onPageChange={(e, newPage) => setPage(newPage)}
-          onRowsPerPageChange={(e) => {
-            setRowsPerPage(parseInt(e.target.value, 10));
-            setPage(0);
-          }}
+      {/* ===== STAT CARDS ===== */}
+      <Grid item xs={12} md={4}>
+        <StatCard
+          title="Total Transactions"
+          value={analytics.totalTransactions}
+          icon={<AssessmentIcon color="primary" />}
         />
-      </Paper>
-    </Box>
+      </Grid>
+
+      <Grid item xs={12} md={4}>
+        <StatCard
+          title="Total Amount"
+          value={analytics.totalAmount}
+        />
+      </Grid>
+
+      <Grid item xs={12} md={4}>
+        <StatCard
+          title="Total Reward Points"
+          value={analytics.totalRewardPoints}
+        />
+      </Grid>
+
+      {/* ===== GRAPH SECTION ===== */}
+      <Grid item xs={12}>
+        <Card elevation={3} sx={{ p: 3 }}>
+
+          {/* Graph Title With Icon */}
+          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <BarChartIcon sx={{ mr: 1 }} />
+            <Typography variant="h6">
+              Monthly Reward Points
+            </Typography>
+          </Box>
+
+          <ResponsiveContainer width="100%" height={350}>
+            <BarChart data={analytics.chartData}>
+              <XAxis dataKey="month" />
+              <YAxis />
+              <Tooltip />
+
+              <Bar dataKey="points">
+                {analytics.chartData.map((entry, index) => {
+                  let color = "#2f80ed";
+
+                  if (entry.month === "Jan") color = "#2f80ed";
+                  if (entry.month === "Feb") color = "#f2c94c";
+                  if (entry.month === "Mar") color = "#27ae60";
+
+                  return (
+                    <Cell
+                      key={index}
+                      fill={color}
+                    />
+                  );
+                })}
+              </Bar>
+
+            </BarChart>
+          </ResponsiveContainer>
+
+        </Card>
+      </Grid>
+
+    </Grid>
   );
 };
 

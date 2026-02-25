@@ -26,7 +26,6 @@ const MonthlyBreakdown = () => {
 
   useEffect(() => {
     console.log("Monthly Breakdown mounted");
-    debugger;
 
     setTimeout(() => {
       const prepared = prepareRewardsData(mockTransactions);

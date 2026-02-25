@@ -4,7 +4,6 @@ import { calculateRewardPoints } from "./rewardCalculator";
 
 export const prepareRewardsData = (transactions) => {
   console.log("Preparing reward data...");
-  debugger;
 
   const result = {};
 

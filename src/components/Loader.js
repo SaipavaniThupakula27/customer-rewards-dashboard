@@ -1,17 +1,23 @@
-import React from "react";
-import { Box, CircularProgress, Typography } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
+import PropTypes from "prop-types";
 
-/* Reusable Loader Component */
-const Loader = ({ message }) => {
-  console.log("Loader rendered");
-  debugger;
-
+const Loader = ({ height = "60vh" }) => {
   return (
-    <Box display="flex" flexDirection="column" alignItems="center" mt={5}>
+    <Box
+      sx={{
+        height,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       <CircularProgress />
-      <Typography mt={2}>{message}</Typography>
     </Box>
   );
+};
+
+Loader.propTypes = {
+  height: PropTypes.string,
 };
 
 export default Loader;
